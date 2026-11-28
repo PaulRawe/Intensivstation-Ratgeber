@@ -27,3 +27,4 @@ Sitemap: https://intensivstation-ratgeber.de/sitemap.xml
 # Crawl-Delay für höfliche Bots
 User-agent: *
 Crawl-delay: 1
+Sitemap: https://intensivstation-ratgeber.de/sitemap-bibliothek.xml
