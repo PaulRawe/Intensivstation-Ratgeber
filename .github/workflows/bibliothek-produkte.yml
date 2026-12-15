@@ -14,6 +14,7 @@ on:
       - 'bibliothek/produkte.json'
       - 'scripts/build_bibliothek_produkte.py'
       - 'scripts/build_buchtipps.py'
+      - 'scripts/build_buchseiten.py'
       - 'fragen/**'
       - 'pl/pytania/**'
       - 'ru/voprosy/**'
@@ -44,6 +45,8 @@ jobs:
         run: python3 scripts/build_bibliothek_produkte.py
       - name: Buchtipps in die Frageseiten schreiben
         run: python3 scripts/build_buchtipps.py
+      - name: Buchseiten bauen (/buecher/)
+        run: python3 scripts/build_buchseiten.py
       - name: Aenderungen speichern
         run: |
           git config user.email "github-actions@github.com"

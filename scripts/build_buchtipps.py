@@ -98,6 +98,8 @@ def kasten(produkte, lang):
                         % (e(p["gumroad"]), e(T["gumroad"])))
         if p.get("leseprobe"):
             knoepfe += '<a class="bt-link" href="%s">%s</a>' % (e(p["leseprobe"]), e(T["leseprobe"]))
+        if lang == "de" and p.get("seite"):
+            knoepfe += '<a class="bt-link" href="%s">Mehr zum Buch</a>' % e(p["seite"])
         karten.append(
             '<div class="bt-karte">%s<div class="bt-text"><p class="bt-name">%s %s</p>'
             '<p class="bt-kurz">%s</p><div class="bt-knoepfe">%s</div></div></div>'

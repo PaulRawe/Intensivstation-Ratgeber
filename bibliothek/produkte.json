@@ -130,7 +130,8 @@
      "sprache": "English",
      "amazon": "https://www.amazon.de/dp/B0H5JLLQF8"
     }
-   ]
+   ],
+   "seite": "/buecher/angehoerige-ratgeber/"
   },
   {
    "id": "intensivtagebuch",
@@ -170,7 +171,8 @@
      "sprache": "Português",
      "amazon": "https://www.amazon.de/dp/B0HKH6ZF9X"
     }
-   ]
+   ],
+   "seite": "/buecher/intensivtagebuch/"
   },
   {
    "id": "klinikmappe",
@@ -189,7 +191,8 @@
     "angehoerige",
     "patienten",
     "institutionen"
-   ]
+   ],
+   "seite": "/buecher/klinikmappe/"
   },
   {
    "id": "nach-dem-krankenhaus",
@@ -207,7 +210,8 @@
    "zg": [
     "angehoerige",
     "institutionen"
-   ]
+   ],
+   "seite": "/buecher/nach-dem-krankenhaus/"
   },
   {
    "id": "pflegeordner",
@@ -225,7 +229,8 @@
    "zg": [
     "angehoerige",
     "institutionen"
-   ]
+   ],
+   "seite": "/buecher/pflegeordner/"
   },
   {
    "id": "kommunikationsbuch",
@@ -263,7 +268,8 @@
      "sprache": "العربية",
      "amazon": "https://www.amazon.de/dp/B0HNKDYB2B"
     }
-   ]
+   ],
+   "seite": "/buecher/kommunikationsbuch/"
   },
   {
    "id": "patienten-ratgeber",
@@ -286,7 +292,8 @@
      "sprache": "English",
      "amazon": "https://www.amazon.de/dp/B0H5CDZ9M3"
     }
-   ]
+   ],
+   "seite": "/buecher/patienten-ratgeber/"
   },
   {
    "id": "wie-ueberlebe-ich-1",
@@ -304,7 +311,8 @@
    "zg": [
     "mitarbeiter",
     "institutionen"
-   ]
+   ],
+   "seite": "/buecher/wie-ueberlebe-ich-1/"
   },
   {
    "id": "wie-ueberlebe-ich-2",
@@ -322,7 +330,8 @@
    "zg": [
     "mitarbeiter",
     "institutionen"
-   ]
+   ],
+   "seite": "/buecher/wie-ueberlebe-ich-2/"
   },
   {
    "id": "pdf-ratgeber-angehoerige",
