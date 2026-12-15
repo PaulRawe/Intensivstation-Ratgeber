@@ -53,6 +53,19 @@ BUCH = {
 EXTRA = {"patienten-ratgeber": ["fragen/was-passiert-beim-aufwachen.html", "fragen/aufwachphase-dauer.html", "fragen/was-ist-delir.html", "fragen/was-ist-kuenstliches-koma.html"],
          "wie-ueberlebe-ich-1": ["fuer-mitarbeiter.html"], "wie-ueberlebe-ich-2": ["fuer-mitarbeiter.html"]}
 
+# Inhalt (aus dem echten Inhaltsverzeichnis) und Umfang; Leseprobe-Bilder: bilder/buecher/innen/<id>-1..4.webp
+INHALT = {
+ "angehoerige-ratgeber": (50, ["Die ersten 24 Stunden: Sofort-Checkliste, was Sie fragen dürfen, was Sie mitbringen", "Verhalten auf der Station: was hilft, was schadet, Selbstschutz für Angehörige", "Arztgespräche führen: Vorbereitung, die wichtigsten Fragen, Gesprächsprotokoll-Vorlage", "Medizinische Abläufe verstehen: Monitor, Beatmung, Sedierung, Zugänge und Schläuche", "Fachbegriffe erklärt – mit Schnellreferenz häufiger Aussagen", "Delir auf der Intensivstation: Anzeichen, Formen, Dauer und konkrete Hilfen"]),
+ "patienten-ratgeber": (46, ["Vorbereitung und Ankunft: was Sie vorbereiten und mitbringen können", "Was Sie sehen werden: Zimmer, Geräte, Monitor-Zahlen, Schläuche, Tagesablauf", "Beatmung und künstlicher Schlaf: Koma, Aufwachen, Weaning", "Schmerzen, Kommunikation ohne Stimme, Körperpflege, Essen und Trinken", "Fachbegriffe für Patienten", "Delir: wenn der Kopf verrücktspielt"]),
+ "wie-ueberlebe-ich-1": (108, ["Willkommen auf der Intensivstation – was dich erwartet und was du schon kannst", "Der Zimmercheck zu Schichtbeginn und die Übergabe, die wirklich zählt", "Wer ist wer – und ISBAR: den Arzt richtig ansprechen", "Monitor, Prioritäten und ABCDE im Notfall", "Team, Fehler und Selbstschutz – und wie du wirklich vorankommst", "Die Klassiker-Fail-Liste: 21 Fehler, die immer wieder passieren"]),
+ "wie-ueberlebe-ich-2": (115, ["Sepsis und septischer Schock", "Pneumonie, respiratorische Insuffizienz mit NIV-Grundlagen, ARDS und Beatmungspneumonie", "Akutes Nierenversagen, Lungenembolie, Blutung und hämorrhagischer Schock", "Der Neuro-Patient: Schlaganfall, SAB/ICB und Hirndruck", "Elektrolytstörungen, Blutzuckerentgleisungen, Delir und Entzug", "Reanimation und ROSC – jedes Kapitel mit Quellen aus aktuellen Leitlinien"]),
+ "nach-dem-krankenhaus": (186, ["Der Mensch, den Sie mitnehmen: Delir, Erschöpfung, PICS", "Tracheostoma, Trachealkanüle und Absaugen", "Sauerstoff und Beatmung zu Hause, Weaning und Dekanülierung", "PEG und Ernährung über die Sonde, Schlucken und Sprechen", "Blasenkatheter, Stoma, Drainagen, Port, Wunden und Dekubitus", "Das Zuhause, die Entlassung, Pflegegrad, Vollmacht – und Ihre eigene Kraft"]),
+ "intensivtagebuch": (139, ["„Sie müssen hier nichts richtig machen“ – ein ruhiger Einstieg", "Warum Fachleute zu Intensivtagebüchern raten – und was ein Tagebuch leisten kann", "50 Doppelseiten, eine pro Tag: links ankreuzen, rechts schreiben", "Nach jeweils sieben Tagen eine Wochenseite", "Satzanfänge für Tage, an denen Ihnen nichts einfällt", "Fünf Regeln, die das Schreiben leichter machen"]),
+ "klinikmappe": (70, ["A – Vor der Aufnahme: Patientenblatt, Medikamente, Kliniktasche, Vorsorgedokumente", "B – Während des Aufenthalts: Ansprechpartner, Tagesnotizen, Befunde, Wörterbuch Krankenhaus", "B-06 – Wenn es auf die Intensivstation geht", "C – Gespräche: Fragen fürs Arztgespräch, Protokoll, Zweitmeinung, Sozialdienst", "D – Entlassung und danach: Checklisten, Medikamente vorher und nachher, die ersten Tage", "Alle 24 Vorlagen dürfen Sie für sich und Ihre Familie beliebig oft kopieren"]),
+ "pflegeordner": (116, ["A – Organisation: Stammdaten, Medikamentenplan, Ansprechpartner, Anträge, Budgets", "B – Dokumentation: Vitalzeichen, Blutzucker, Absaugen, Wunden, Stoma & PEG, Schmerz", "C – Notfall: Notfallbogen, Atemnot, Beatmungsalarm, Trachealkanüle, Sturz, Fieber", "D – Ablage: Trennblätter für Kassen, Bescheide, Rechnungen, Arztbriefe, Wiedervorlage", "Begriffe von A bis Z", "Alle 47 Vorlagen dürfen Sie für Ihren Haushalt beliebig oft kopieren"]),
+ "kommunikationsbuch": (24, ["Grundsignale: Ja, Nein, Weiß nicht, Hilfe – vorne und hinten im Buch", "Schmerz: wie stark und wo", "Atmung und Beatmung, Grundbedürfnisse, Orientierung", "Symptome, Gefühle und Kommunikation mit dem Team", "Alphabet und Zahlen zum Buchstabieren", "Farbige Reiter: jede Tafel ohne Blättern finden"]),
+}
+
 def seitentitel(pfad):
     try:
         t = open(os.path.join(REPO, pfad), encoding="utf-8").read()
@@ -86,6 +99,8 @@ def gerüst(titel, desc, kanon, inhalt, jsonld):
       .buecher-raster a:hover{{box-shadow:0 6px 18px rgba(0,0,0,.1)}}
       .buecher-raster img{{width:140px;height:auto;border-radius:4px;margin-bottom:10px}}
       .buecher-raster b{{display:block;margin-bottom:6px}}
+      .probe{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:10px 0}}
+      .probe img{{width:100%;height:auto;border:1px solid #ddd;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.08)}}
     </style>
 {jsonld}
 </head>
@@ -139,6 +154,14 @@ def buchseite(bid):
     fragen += [a for a in EXTRA.get(bid, []) if a not in fragen and os.path.exists(os.path.join(REPO, a))]
     links = [(a, seitentitel(a)) for a in fragen]
     links = [(a, t) for a, t in links if t]
+    seiten_n, punkte = INHALT.get(bid, (None, []))
+    inhalt_html = ""
+    if punkte:
+        inhalt_html = "<h2>Was im Buch steht</h2><ul>" + "".join(f"<li>{e(x)}</li>" for x in punkte) + "</ul>" + (f"<p class=\"klein\">Umfang: {seiten_n} Seiten.</p>" if seiten_n else "")
+    bilder = [f"/bilder/buecher/innen/{bid}-{i}.webp" for i in range(1, 5) if os.path.exists(os.path.join(REPO, "bilder", "buecher", "innen", f"{bid}-{i}.webp"))]
+    probe_html = ""
+    if bilder:
+        probe_html = "<h2>Blick ins Buch</h2><div class=\"probe\">" + "".join(f'<a href="{b}" target="_blank"><img src="{b}" alt="Leseprobe: Seite aus „{e(p["titel"])}“" loading="lazy" width="700" height="990"></a>' for b in bilder) + "</div><p class=\"klein\">Originalseiten aus dem Buch, verkleinert. Zum Vergrößern antippen.</p>"
     zg = "".join(f"<li>{e(ZG[z])}</li>" for z in p.get("zg", []) if z in ZG)
     ausg = p.get("ausgaben") or []
     ausg_html = ""
@@ -167,6 +190,8 @@ def buchseite(bid):
                 </div>
                 <h2>Worum es geht</h2>
                 <p>{e(einleitung)}</p>
+                {inhalt_html}
+                {probe_html}
                 <h2>Für wen das Buch gedacht ist</h2>
                 <ul>{zg}</ul>
                 {fr_html}

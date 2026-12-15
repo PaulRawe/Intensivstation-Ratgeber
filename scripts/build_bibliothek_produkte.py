@@ -139,10 +139,11 @@ def download_seite(daten):
         karten.append(
             '<div class="card"><div class="card-body" style="text-align:center">%s<h3>%s</h3>'
             '<p class="sub" style="margin-top:.35rem">%s</p>'
-            '<a href="%s" target="_blank" rel="noopener sponsored" class="btn btn-amazon">Bei Amazon ansehen →</a>%s</div></div>'
-            % (bild, e(p["titel"]), e(p["kurz"]), e(p["amazon"]), ausgaben))
+            '<a href="%s" target="_blank" rel="noopener sponsored" class="btn btn-amazon">Bei Amazon ansehen →</a>%s%s</div></div>'
+            % (bild, e(p["titel"]), e(p["kurz"]), e(p["amazon"]),
+               ('<p class="secure"><a href="%s">Mehr zum Buch und Blick ins Buch</a></p>' % e(p["seite"])) if p.get("seite") else "", ausgaben))
     block = (DL_START + '\n      <div class="section-title" style="margin-top:2.2rem">Weitere Bücher für diese Zeit</div>\n'
-             '      <div class="section-sub">Zum Ausfüllen, Nachschlagen und Mitnehmen – für die Station und für zu Hause.</div>\n'
+             '      <div class="section-sub">Zum Ausfüllen, Nachschlagen und Mitnehmen – für die Station und für zu Hause. <a href="/buecher/">Alle Bücher mit Blick ins Buch →</a></div>\n'
              '      <div class="grid2">%s</div>\n      ' % "".join(karten) + DL_ENDE)
     if DL_START in t:
         a = t.index(DL_START)
