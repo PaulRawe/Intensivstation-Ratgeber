@@ -96,7 +96,7 @@ a:hover {
 
 .content-wrapper {
     display: grid;
-    grid-template-columns: 1fr 300px;
+    grid-template-columns: minmax(0, 1fr) 300px;
     gap: var(--spacing-lg);
     margin-top: var(--spacing-lg);
     align-items: start;
@@ -1098,7 +1098,7 @@ textarea:focus {
    =================================== */
 @media (max-width: 968px) {
     .content-wrapper {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
     
     .sidebar {
@@ -1516,3 +1516,7 @@ textarea:focus {
     }
 }
 /* CROSSLINKS_CSS_END */
+
+/* Handy: lange Wörter umbrechen statt über den Rand (21.12.2026) */
+main, .article-content, .story-content { overflow-wrap: break-word; }
+main img { max-width: 100%; height: auto; }
