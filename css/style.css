@@ -1405,6 +1405,11 @@ textarea:focus {
 .quellen li{margin-bottom:.35rem;line-height:1.45;}
 /* BUCHTIPP_CSS_END */
 
+
+/* Handy: lange Wörter umbrechen statt über den Rand (21.12.2026) */
+main, .article-content, .story-content { overflow-wrap: break-word; }
+main img { max-width: 100%; height: auto; }
+
 /* CROSSLINKS_CSS_START – automatisch gepflegt von scripts/crosslinks.py */
 /* ===================================
    QUERVERLINKUNG FRAGESEITEN
@@ -1516,7 +1521,3 @@ textarea:focus {
     }
 }
 /* CROSSLINKS_CSS_END */
-
-/* Handy: lange Wörter umbrechen statt über den Rand (21.12.2026) */
-main, .article-content, .story-content { overflow-wrap: break-word; }
-main img { max-width: 100%; height: auto; }
