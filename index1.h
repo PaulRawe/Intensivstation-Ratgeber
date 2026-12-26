@@ -183,7 +183,7 @@
     <div class="footer-content">
         <div class="footer-legal">
             <p><a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a> | <a href="widerruf.html">Widerruf</a> | <a href="agb.html">AGB</a></p>
-            <p class="footer-year">© 2025 Paul Rawe – Intensivstation Ratgeber</p>
+            <p class="footer-year">© Paul Rawe – Intensivstation Ratgeber</p>
         </div>
     </div>
 </footer>
