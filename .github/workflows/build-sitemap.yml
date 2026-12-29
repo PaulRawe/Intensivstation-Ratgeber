@@ -23,7 +23,7 @@ jobs:
       - name: sitemap.xml bauen
         run: |
           python3 << 'PYEOF'
-          import os, re, subprocess, datetime
+          import datetime, os, re, sys
 
           BASIS = 'https://intensivstation-ratgeber.de'
 
@@ -45,14 +45,13 @@ jobs:
                   rel = ''
               return BASIS + '/' + rel
 
+          # 29.12.2026: Datum der letzten echten Änderung am Text (nicht Menü, Kästen, Fußzeile)
+          sys.path.insert(0, 'scripts')
+          import seiten_datum
+          DATEN = seiten_datum.daten()
+
           def geaendert(pfad):
-              try:
-                  d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', pfad],
-                                     capture_output=True, text=True, timeout=20).stdout.strip()
-                  if re.match(r'^\d{4}-\d{2}-\d{2}$', d): return d
-              except Exception:
-                  pass
-              return datetime.date.today().isoformat()
+              return DATEN.get(os.path.normpath(pfad).replace(os.sep, '/')) or datetime.date.today().isoformat()
 
           def gewicht(rel):
               if rel in ('', 'index.html'): return '1.0'
